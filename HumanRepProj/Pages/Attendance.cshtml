@@ -1,0 +1,211 @@
+﻿@page
+@model HumanRepProj.Pages.AttendanceModel
+@{
+    ViewData["Title"] = "Attendance";
+    Layout = "_Layout";
+
+}
+
+@section Styles {
+    <style>
+        /* Remove extra scrollbar and fix layout */
+        body, html {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .scrollable-container {
+            position: absolute;
+            left: 256px;
+            top: 0;
+            width: calc(100% - 256px);
+            height: 100vh;
+            overflow-y: auto;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .dashboard-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            height: 100%;
+        }
+
+        .chart-container {
+            height: 300px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1rem;
+        }
+
+        .table-responsive {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .table thead th {
+            background-color: #0d6efd;
+            color: white;
+        }
+
+        .badge-status {
+            font-size: 0.9rem;
+            padding: 0.4em 0.6em;
+        }
+    </style>
+}
+
+<div class="scrollable-container">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center pt-3 pb-2 mb-3 border-bottom">
+        <h1 class="h2 mb-0">Attendance Dashboard</h1>
+        <div class="d-flex align-items-center" style="gap: 8px;">
+            <button type="button" class="btn btn-sm btn-outline-primary">
+                <i class="bi bi-download"></i> Export Attendance
+            </button>
+        </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row mb-4 g-4">
+        <div class="col-md-3">
+            <div class="card dashboard-card text-white bg-success">
+                <div class="card-body">
+                    <h6 class="card-title">PRESENT</h6>
+                    <p class="card-text display-6">@Model.PresentCount</p>
+                    <p class="card-text"><small>+5 from yesterday</small></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card text-white bg-danger">
+                <div class="card-body">
+                    <h6 class="card-title">ABSENT</h6>
+                    <p class="card-text display-6">@Model.AbsentCount</p>
+                    <p class="card-text"><small>-2 from yesterday</small></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card text-white bg-warning">
+                <div class="card-body">
+                    <h6 class="card-title">LATE</h6>
+                    <p class="card-text display-6">@Model.LateCount</p>
+                    <p class="card-text"><small>+3 from yesterday</small></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card dashboard-card text-white bg-info">
+                <div class="card-body">
+                    <h6 class="card-title">ATTENDANCE RATE</h6>
+                    <p class="card-text display-6">@Model.AttendanceRate%</p>
+                    <p class="card-text"><small>+2.1% from last month</small></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Attendance Trends -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Attendance Trends</h5>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <div class="d-flex align-items-center justify-content-center h-100">
+                            <div class="text-center">
+                                <i class="bi bi-graph-up-arrow fs-1 text-muted"></i>
+                                <p class="mt-2">Attendance trends chart would display here</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Daily Attendance Distribution</h5>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <div class="d-flex align-items-center justify-content-center h-100">
+                            <div class="text-center">
+                                <i class="bi bi-pie-chart fs-1 text-muted"></i>
+                                <p class="mt-2">Daily attendance distribution chart would display here</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Attendance Table -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-white">
+            <h5 class="mb-0">Attendance Records</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Date</th>
+                            <th>Check In</th>
+                            <th>Check Out</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var record in Model.AttendanceRecords)
+                        {
+                            <tr>
+                                <td>@record.Employee.FullName</td>
+                                <td>@record.AttendanceDate.ToString("MMMM dd, yyyy")</td>
+                                <td>@(record.TimeIn?.ToString() ?? "-")</td>
+                                <td>@(record.TimeOut?.ToString() ?? "-")</td>
+                                <td>
+                                    <span class="badge badge-status
+                                        @(record.Status == "Present" ? "bg-success" :
+                                          record.Status == "Late" ? "bg-warning" :
+                                          record.Status == "Absent" ? "bg-danger" : "bg-secondary")">
+                                        @record.Status
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Initialize tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        });
+
+        // Adjust scrollable container height based on header
+        document.addEventListener('DOMContentLoaded', function () {
+            const headerHeight = document.querySelector('header')?.offsetHeight || 0;
+            const scrollableContainer = document.querySelector('.scrollable-container');
+
+            if (scrollableContainer && headerHeight > 0) {
+                scrollableContainer.style.top = `${headerHeight}px`;
+                scrollableContainer.style.height = `calc(100vh - ${headerHeight}px)`;
+            }
+        });
+    </script>
+}

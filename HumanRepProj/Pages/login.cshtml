@@ -1,0 +1,398 @@
+﻿@page
+@model LoginModel
+@{
+    ViewData["Title"] = "Login";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRIS - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        :root {
+            --bg-flat: #ffffff;
+            --card-edge: #2d2d2d;
+            --text-main: #ffffff;
+            --text-soft: #cbcbcb;
+            --field-bg: #ffffff;
+            --field-border: #6f6f6f;
+            --field-focus: #000000;
+            --btn: #000000;
+            --btn-hover: #1f1f1f;
+            --inactive-tab: #bcbcbc;
+        }
+
+        html,
+        body {
+            font-size: 16px;
+            background: var(--bg-flat);
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 16px;
+            color: var(--text-main);
+            overflow: hidden;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 460px;
+            background: #111111;
+            border-radius: 18px;
+            border: 1px solid var(--card-edge);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 30px 28px 18px;
+        }
+
+            .card-header h3 {
+                margin: 0;
+                font-family: inherit;
+                font-size: 2.2rem;
+                font-weight: 600;
+                letter-spacing: 0;
+                color: #ffffff;
+            }
+
+            .card-header p {
+                margin: 2px 0 0;
+                font-size: 1.05rem;
+                line-height: 1.25;
+                color: var(--text-soft);
+            }
+
+        .portal-type {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .card-body {
+            padding: 16px 28px 26px;
+        }
+
+        .portal-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            margin-bottom: 22px;
+            border: 1px solid #3a3a3a;
+            border-radius: 12px;
+            padding: 3px;
+            background: #1e1e1e;
+        }
+
+        .portal-chip {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-radius: 9px;
+            height: 42px;
+            font-size: 1.03rem;
+            font-weight: 700;
+            text-decoration: none;
+            border: 0;
+            color: var(--inactive-tab);
+            background: transparent;
+            transition: all 0.2s ease;
+        }
+
+            .portal-chip i {
+                font-size: 0.9rem;
+            }
+
+        .portal-chip:not(.active):hover {
+            color: #ffffff;
+        }
+
+        .portal-chip.active {
+            background: #ffffff;
+            color: #000000;
+            box-shadow: none;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 7px;
+                font-size: 0.94rem;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                color: #d1d1d1;
+            }
+
+        .form-control {
+            width: 100%;
+            height: 52px;
+            padding: 0 14px 0 42px;
+            border: 1px solid var(--field-border);
+            border-radius: 11px;
+            font-size: 1.03rem;
+            background: var(--field-bg);
+            color: #111111;
+            box-sizing: border-box;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+            .form-control::placeholder {
+                color: #7a7a7a;
+            }
+
+            .form-control:focus {
+                outline: none;
+                border-color: var(--field-focus);
+                background: #ffffff;
+                box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+            }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666666;
+            font-size: 0.92rem;
+            pointer-events: none;
+        }
+
+        .password-field {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #666666;
+            font-size: 1rem;
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: nowrap;
+            margin: 4px 0 18px;
+        }
+
+        .form-check {
+            display: flex;
+            align-items: center;
+            min-width: 0;
+        }
+
+        .form-check-input {
+            margin-right: 8px;
+            width: 16px;
+            height: 16px;
+            flex: 0 0 auto;
+            border-radius: 4px;
+            border: 1px solid #8b8b8b;
+            appearance: none;
+            background: #ffffff;
+            cursor: pointer;
+            position: relative;
+        }
+
+            .form-check-input:checked {
+                background: #000000;
+                border-color: #000000;
+            }
+
+            .form-check-input:checked::after {
+                content: "\f00c";
+                font-family: "Font Awesome 6 Free";
+                font-weight: 900;
+                font-size: 9px;
+                color: #fff;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -52%);
+            }
+
+        .form-check-label {
+            font-size: 1rem;
+            color: #d2d2d2;
+            white-space: nowrap;
+        }
+
+        .forgot-password {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+
+            .forgot-password:hover {
+                color: #d8d8d8;
+            }
+
+        .btn-login {
+            width: 100%;
+            height: 52px;
+            border-radius: 12px;
+            background: var(--btn);
+            color: #fff;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s ease;
+        }
+
+            .btn-login i {
+                font-size: 1rem;
+            }
+
+            .btn-login:hover {
+                background: var(--btn-hover);
+            }
+
+        .helper-text {
+            margin-top: 14px;
+            text-align: center;
+            color: #b9b9b9;
+            font-size: 0.92rem;
+        }
+
+        .error-message {
+            margin-top: 12px;
+            color: #ffffff;
+            font-size: 0.9rem;
+            text-align: center;
+            border: 1px solid #4b4b4b;
+            border-radius: 10px;
+            background: #1f1f1f;
+            padding: 9px 10px;
+        }
+
+        @@media (max-width: 430px) {
+            body {
+                padding: 16px;
+            }
+
+            .card-header h3 {
+                font-size: 1.85rem;
+            }
+
+            .card-header p {
+                font-size: 0.95rem;
+            }
+
+            .portal-chip,
+            .form-control,
+            .form-check-label,
+            .forgot-password,
+            .btn-login {
+                font-size: 0.96rem;
+            }
+
+            .remember-forgot {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div class="card-header">
+            <h3>Welcome Back</h3>
+            <p><span class="portal-type">Admin</span> Login</p>
+        </div>
+        <div class="card-body">
+            <div class="portal-switch" aria-label="Select login portal">
+                <span class="portal-chip active"><i class="fas fa-user-shield"></i> Admin</span>
+                <a href="/UserLogin" class="portal-chip"><i class="fas fa-user"></i> Employee</a>
+            </div>
+
+            <form method="post">
+                <div class="form-group">
+                    <label for="username">Email or Username</label>
+                    <div class="input-wrap">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="text" class="form-control" id="username" name="Input.Email" placeholder="Enter your username" required />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-field input-wrap">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" class="form-control" id="password" name="Input.Password" required />
+                        <i class="fas fa-eye password-toggle" onclick="togglePasswordVisibility()"></i>
+                    </div>
+                </div>
+
+                <div class="remember-forgot">
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="rememberMe" name="Input.RememberMe" />
+                        <label class="form-check-label" for="rememberMe">Remember me</label>
+                    </div>
+                    <a href="/ForgotPassword" class="forgot-password">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-right-to-bracket"></i> Login
+                </button>
+
+                <div class="helper-text"><i class="fas fa-circle-info"></i> Admin account only</div>
+
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="error-message">
+                        @Model.ErrorMessage
+                    </div>
+                }
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('password');
+            const icon = document.querySelector('.password-toggle');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+    </script>
+</body>
+</html>
